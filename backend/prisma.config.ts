@@ -1,8 +1,10 @@
 import path from "node:path";
 import dotenv from "dotenv";
-import { defineConfig, env } from "prisma/config";
+import { defineConfig } from "prisma/config";
 
 dotenv.config({ path: path.resolve(__dirname, ".env") });
+
+const fallbackUrl = "postgresql://postgres:postgres@localhost:5432/postgres";
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
@@ -12,7 +14,7 @@ export default defineConfig({
   },
   engine: "classic",
   datasource: {
-    url: env("DATABASE_URL"),
-    directUrl: env("DIRECT_URL"),
+    url: process.env.DATABASE_URL || fallbackUrl,
+    directUrl: process.env.DIRECT_URL || process.env.DATABASE_URL || fallbackUrl,
   },
 });

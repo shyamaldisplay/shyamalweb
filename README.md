@@ -68,6 +68,40 @@ Copy `frontend/.env.example` to `frontend/.env` and fill in your values (`cp fro
 - `VITE_API_URL` — Backend API base URL (`http://localhost:5000/api`)
 - `VITE_CLOUDINARY_CLOUD_NAME` — Public Cloudinary cloud name
 
+## Setup from GitHub
+
+1. **Clone the repository and install dependencies:**
+   ```bash
+   git clone https://github.com/shyamaldisplay/shyamalweb.git
+   cd shyamalweb
+   npm install
+   ```
+2. **Create `.env` files from the examples:**
+   - Copy `backend/.env.example` to `backend/.env` and fill in your PostgreSQL (`DATABASE_URL`, `DIRECT_URL`), Cloudinary, `JWT_SECRET`, `CLIENT_URL`, and initial admin credentials.
+   - Copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_URL` and `VITE_CLOUDINARY_CLOUD_NAME`.
+3. **Generate Prisma client and apply migrations:**
+   ```bash
+   cd backend
+   npx prisma generate
+   npx prisma migrate deploy
+   npx prisma db seed
+   cd ..
+   ```
+4. **Run locally:**
+   ```bash
+   npm run dev
+   ```
+
+## Deploying (Frontend on Vercel + Backend on Render)
+
+- **Backend (Render Web Service — Singapore region):**
+  - Use the included `render.yaml` Blueprint (or create a Web Service with Root Directory `backend`, Build Command `npm install && npm run build`, Start Command `npx prisma migrate deploy && npm start`, Health Check Path `/api/health/live`, Region **Singapore**).
+  - Set `NODE_ENV=production`, Mumbai `DATABASE_URL` & `DIRECT_URL`, Cloudinary env vars, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `CLIENT_URL` (your Vercel URL, e.g. `https://shyamalweb.vercel.app`).
+- **Frontend (Vercel):**
+  - Import the GitHub repo in Vercel with **Root Directory** set to `frontend` (Framework Preset: `Vite`, Build Command: `npm run build`, Output Directory: `dist`). `frontend/vercel.json` handles React Router SPA rewrites.
+  - Set `VITE_API_URL=https://<your-render-service>.onrender.com/api` and `VITE_CLOUDINARY_CLOUD_NAME`.
+  - After Vercel deploys, copy the final `https://...vercel.app` URL into `CLIENT_URL` on Render so CORS and cross-origin `SameSite=None` admin auth cookies work.
+
 ## How to Run
 
 1. **Install dependencies** (from repo root):
