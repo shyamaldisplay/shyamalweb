@@ -1,0 +1,23 @@
+node_modules
+dist/
+build/
+
+# Keep environment variables out of version control
+.env
+.env.*
+!.env.example
+.env.mumbai
+.env.tokyo.bak
+backups/
+*.bak
+
+# Logs & caches
+*.log
+coverage/
+.turbo/
+
+# OS
+.DS_Store
+Thumbs.db
+
+/src/generated/prisma

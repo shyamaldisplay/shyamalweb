@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+backend/.env*
+!backend/.env.example
+frontend/.env*
+!frontend/.env.example
+backend/.env.mumbai
+backend/.env.tokyo.bak
+
+# Database & price sheet backups
+backups/
+backend/backups/
+price sheets/backup-*.csv
+*.bak
+
+# Test & tool caches
+coverage/
+.vite/
+.turbo/
+playwright-report/
+test-results/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
