@@ -1,0 +1,310 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PARTIAL
+  PAID
+}
+
+enum PaymentMode {
+  CASH
+  UPI
+  BANK_TRANSFER
+  CHEQUE
+  CARD
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime @default(now())
+}
+
+model BusinessSettings {
+  id           Int      @id @default(1)
+  businessName String
+  tagline      String?
+  aboutText    String?
+  phone        String?
+  whatsapp     String?
+  email        String?
+  addressLine1 String?
+  addressLine2 String?
+  city         String?
+  state        String   @default("Gujarat")
+  pincode      String?
+  workingHours String?
+  mapUrl       String?
+  instagram    String?
+  facebook     String?
+  youtube      String?
+  logoUrl      String?
+  logoPublicId String?
+  gstRate      Int      @default(18)
+  updatedAt    DateTime @updatedAt
+}
+
+model BusinessProfile {
+  id            String           @id @default(cuid())
+  label         String
+  legalName     String
+  tradeName     String?
+  gstin         String           @unique
+  pan           String?
+  addressLine1  String
+  addressLine2  String?
+  city          String
+  state         String
+  stateCode     String
+  pincode       String
+  phone         String?
+  email         String?
+  bankName      String?
+  bankAccountNo String?
+  bankIfsc      String?
+  bankBranch    String?
+  upiId         String?
+  logoUrl       String?
+  logoPublicId  String?
+  invoicePrefix String           @unique
+  invoiceTerms  String?
+  isDefault     Boolean          @default(false)
+  isActive      Boolean          @default(true)
+  sortOrder     Int              @default(0)
+  invoices      Invoice[]
+  counters      InvoiceCounter[]
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@index([isDefault])
+}
+
+model Banner {
+  id        String   @id @default(cuid())
+  title     String?
+  subtitle  String?
+  imageUrl  String
+  publicId  String?
+  linkUrl   String?
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([isActive, sortOrder])
+}
+
+model Category {
+  id            String    @id @default(cuid())
+  name          String    @unique
+  slug          String    @unique
+  description   String?
+  image         String?
+  imagePublicId String?
+  isActive      Boolean   @default(true)
+  sortOrder     Int       @default(0)
+  products      Product[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+model Product {
+  id          String           @id @default(cuid())
+  name        String
+  slug        String           @unique
+  description String?
+  categoryId  String
+  category    Category         @relation(fields: [categoryId], references: [id])
+  images      Json             @default("[]")
+  specs       Json?
+  hsnCode     String?
+  gstRate     Int              @default(18)
+  unit        String           @default("pcs")
+  isFeatured  Boolean          @default(false)
+  isActive    Boolean          @default(true)
+  sortOrder   Int              @default(0)
+  variants    ProductVariant[]
+  inquiries   Inquiry[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@index([categoryId])
+  @@index([isActive, isFeatured])
+  @@index([isActive, categoryId, sortOrder])
+}
+
+model ProductVariant {
+  id        String        @id @default(cuid())
+  productId String
+  product   Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+  label     String
+  size      String?
+  colour    String?
+  sku       String?       @unique
+  price     Int?
+  priceNote String?
+  isActive  Boolean       @default(true)
+  sortOrder Int           @default(0)
+  items     InvoiceItem[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([productId])
+  @@index([productId, isActive, sortOrder])
+}
+
+model Inquiry {
+  id        String        @id @default(cuid())
+  name      String
+  phone     String
+  email     String?
+  message   String?
+  status    InquiryStatus @default(NEW)
+  adminNote String?
+  productId String?
+  product   Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
+  createdAt DateTime      @default(now())
+
+  @@index([status])
+}
+
+model Customer {
+  id          String    @id @default(cuid())
+  name        String
+  phone       String?
+  email       String?
+  gstin       String?
+  addressLine String?
+  city        String?
+  state       String?
+  stateCode   String?
+  pincode     String?
+  invoices    Invoice[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([name])
+  @@index([phone])
+}
+
+model InvoiceCounter {
+  businessProfileId String
+  businessProfile   BusinessProfile @relation(fields: [businessProfileId], references: [id], onDelete: Cascade)
+  financialYear     String
+  lastNumber        Int             @default(0)
+
+  @@id([businessProfileId, financialYear])
+}
+
+model Invoice {
+  id                String           @id @default(cuid())
+  invoiceNo         String?          @unique
+  financialYear     String?
+  status            InvoiceStatus    @default(DRAFT)
+  paymentStatus     PaymentStatus    @default(UNPAID)
+  invoiceDate       DateTime         @default(now())
+  dueDate           DateTime?
+  businessProfileId String?
+  businessProfile   BusinessProfile? @relation(fields: [businessProfileId], references: [id], onDelete: Restrict)
+  sellerLegalName   String?
+  sellerTradeName   String?
+  sellerGstin       String?
+  sellerAddress     String?
+  sellerStateCode   String?
+  sellerPan         String?
+  sellerBankDetails Json?
+  sellerUpiId       String?
+  sellerLogoUrl     String?
+  customerId        String?
+  customer          Customer?        @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customerName      String
+  customerPhone     String?
+  customerGstin     String?
+  customerAddress   String?
+  customerStateCode String?
+  placeOfSupplyCode String
+  isInterState      Boolean          @default(false)
+  subtotal          Int              @default(0)
+  discount          Int              @default(0)
+  taxableTotal      Int              @default(0)
+  cgstTotal         Int              @default(0)
+  sgstTotal         Int              @default(0)
+  igstTotal         Int              @default(0)
+  roundOff          Int              @default(0)
+  grandTotal        Int              @default(0)
+  amountPaid        Int              @default(0)
+  notes             String?
+  terms             String?
+  cancelReason      String?
+  cancelledAt       DateTime?
+  issuedAt          DateTime?
+  items             InvoiceItem[]
+  payments          Payment[]
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  @@index([businessProfileId])
+  @@index([customerId])
+  @@index([status])
+  @@index([invoiceDate])
+}
+
+model InvoiceItem {
+  id           String          @id @default(cuid())
+  invoiceId    String
+  invoice      Invoice         @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  productId    String?
+  variantId    String?
+  variant      ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  description  String
+  hsnCode      String?
+  unit         String          @default("pcs")
+  quantity     Int             @default(1)
+  unitPrice    Int
+  gstRate      Int             @default(18)
+  lineTotal    Int
+  taxableValue Int
+  cgst         Int             @default(0)
+  sgst         Int             @default(0)
+  igst         Int             @default(0)
+  sortOrder    Int             @default(0)
+
+  @@index([invoiceId])
+}
+
+model Payment {
+  id        String      @id @default(cuid())
+  invoiceId String
+  invoice   Invoice     @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  amount    Int
+  mode      PaymentMode
+  reference String?
+  paidAt    DateTime    @default(now())
+  note      String?
+
+  @@index([invoiceId])
+}
