@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1440, initial-scale=1.0" />
+  <title>B2B Catalog - Product Detail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; position: relative; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    svg { display: block; max-width: 100%; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    
+  :root {
+    --bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --border: #CBD5E1;
+    --ink: #0F172A;
+    --muted: #475569;
+    --orange: #EA580C;
+    --blue: #0369A1;
+  }
+  body { background: var(--bg); color: var(--ink); font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; line-height: 1.45; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+  .wordmark { color: var(--orange); font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+  .util-bar { background: #0F172A; color: #CBD5E1; font-size: 11.5px; }
+  .header { background: #FFFFFF; border-bottom: 2px solid var(--orange); }
+  .card { background: #FFFFFF; border: 1px solid var(--border); border-radius: 6px; }
+  .btn-orange { height: 36px; padding: 0 16px; border-radius: 5px; background: var(--orange); color: #fff; font-weight: 600; font-size: 12.5px; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn-blue { height: 36px; padding: 0 16px; border-radius: 5px; background: var(--blue); color: #fff; font-weight: 600; font-size: 12.5px; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn-outline { height: 36px; padding: 0 14px; border-radius: 5px; background: #fff; color: var(--ink); font-weight: 600; font-size: 12.5px; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .footer { background: #0F172A; color: #94A3B8; margin-top: 52px; }
+  .wa-float { position: absolute; right: 20px; bottom: 20px; z-index: 30; background: #16A34A; color: #fff; height: 42px; padding: 0 16px; border-radius: 6px; display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 12.5px; box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
+
+  </style>
+</head>
+<body>
+  
+    
+  <div class="util-bar">
+    <div class="container" style="height:32px;display:flex;align-items:center;justify-content:space-between;">
+      <span>Shyamal Enterprise · GSTIN: <span class="mono">24AABCS1429B1Z8</span></span>
+      <span>Sales Desk: +91 98250 11223 · sales@shyamalsign.in · Mon–Sat, 9:30 AM – 7:00 PM</span>
+    </div>
+  </div>
+  <header class="header">
+    <div class="container" style="height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="wordmark">ShyamalSign</span>
+        <span style="background:#FFF7ED;color:#EA580C;border:1px solid #FDBA74;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;">B2B</span>
+      </div>
+      <div style="flex:1;max-width:440px;height:36px;border:1px solid var(--border);border-radius:5px;background:#F8FAFC;display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--muted);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search by product name or SKU (e.g. SS-GZ-1010)...</span>
+      </div>
+      <nav style="display:flex;gap:18px;font-weight:600;font-size:13px;">
+        <span style="color:#334155;">Home</span><span style="color:#EA580C;">Products</span><span style="color:#334155;">Categories</span><span style="color:#334155;">About</span><span style="color:#334155;">Contact</span>
+      </nav>
+      <button class="btn-orange">Bulk Quote</button>
+    </div>
+    <div style="background:#F8FAFC;border-top:1px solid #E2E8F0;">
+      <div class="container" style="height:36px;display:flex;align-items:center;gap:22px;font-size:12px;font-weight:600;color:#334155;">
+        <span>Gazebo Tents & Canopies <span style="color:#64748B;font-weight:400;">(12)</span></span><span>Roll-Up Standees <span style="color:#64748B;font-weight:400;">(18)</span></span><span>LED Frames & Lights <span style="color:#64748B;font-weight:400;">(24)</span></span><span>Outdoor Umbrellas <span style="color:#64748B;font-weight:400;">(9)</span></span><span>Printing Rolls & Ink <span style="color:#64748B;font-weight:400;">(23)</span></span>
+      </div>
+    </div>
+  </header>
+    <div class="container" style="padding-top:22px;">
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:14px;">Home / Gazebo Tents & Canopies / <strong>10x10 ft Promotional Gazebo Tent</strong></div>
+      <div class="card" style="padding:24px;display:grid;grid-template-columns:0.9fr 1.1fr;gap:28px;">
+        <div>
+          <div style="height:320px;border:1px solid var(--border);border-radius:6px;overflow:hidden;">
+    <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+      <rect width="320" height="220" fill="#F8FAFC"/>
+      <ellipse cx="160" cy="186" rx="95" ry="12" fill="#000" opacity="0.08"/>
+      <polygon points="160,36 62,88 258,88" fill="#EA580C" opacity="0.92"/>
+      <polygon points="160,36 160,88 258,88" fill="#000" opacity="0.12"/>
+      <rect x="62" y="88" width="196" height="16" fill="#EA580C"/>
+      <rect x="74" y="104" width="6" height="80" fill="#0F172A" opacity="0.75"/>
+      <rect x="240" y="104" width="6" height="80" fill="#0F172A" opacity="0.75"/>
+      <rect x="157" y="104" width="6" height="72" fill="#0F172A" opacity="0.35"/>
+      <rect x="80" y="104" width="160" height="36" fill="#FFFFFF" opacity="0.9"/>
+      <rect x="108" y="116" width="104" height="10" rx="5" fill="#EA580C" opacity="0.28"/>
+    </svg></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;">
+            <div style="height:64px;border:2px solid var(--orange);border-radius:4px;">
+    <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+      <rect width="320" height="220" fill="#F8FAFC"/>
+      <ellipse cx="160" cy="186" rx="95" ry="12" fill="#000" opacity="0.08"/>
+      <polygon points="160,36 62,88 258,88" fill="#EA580C" opacity="0.92"/>
+      <polygon points="160,36 160,88 258,88" fill="#000" opacity="0.12"/>
+      <rect x="62" y="88" width="196" height="16" fill="#EA580C"/>
+      <rect x="74" y="104" width="6" height="80" fill="#0F172A" opacity="0.75"/>
+      <rect x="240" y="104" width="6" height="80" fill="#0F172A" opacity="0.75"/>
+      <rect x="157" y="104" width="6" height="72" fill="#0F172A" opacity="0.35"/>
+      <rect x="80" y="104" width="160" height="36" fill="#FFFFFF" opacity="0.9"/>
+      <rect x="108" y="116" width="104" height="10" rx="5" fill="#EA580C" opacity="0.28"/>
+    </svg></div>
+            <div style="height:64px;border:1px solid var(--border);border-radius:4px;">
+    <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+      <rect width="320" height="220" fill="#F8FAFC"/>
+      <ellipse cx="160" cy="186" rx="82" ry="10" fill="#000" opacity="0.08"/>
+      <polygon points="160,44 76,92 244,92" fill="#0F172A" opacity="0.85"/>
+      <polygon points="160,44 124,92 196,92" fill="#EA580C"/>
+      <rect x="86" y="92" width="5" height="90" fill="#0F172A" opacity="0.7"/>
+      <rect x="229" y="92" width="5" height="90" fill="#0F172A" opacity="0.7"/>
+      <rect x="91" y="138" width="138" height="44" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+      <rect x="115" y="154" width="90" height="8" rx="4" fill="#EA580C"/>
+    </svg></div>
+            <div style="height:64px;border:1px solid var(--border);border-radius:4px;">
+    <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+      <rect width="320" height="220" fill="#F8FAFC"/>
+      <ellipse cx="160" cy="186" rx="95" ry="12" fill="#000" opacity="0.08"/>
+      <polygon points="160,36 62,88 258,88" fill="#0369A1" opacity="0.92"/>
+      <polygon points="160,36 160,88 258,88" fill="#000" opacity="0.12"/>
+      <rect x="62" y="88" width="196" height="16" fill="#0369A1"/>
+      <rect x="74" y="104" width="6" height="80" fill="#0F172A" opacity="0.75"/>
+      <rect x="240" y="104" width="6" height="80" fill="#0F172A" opacity="0.75"/>
+      <rect x="157" y="104" width="6" height="72" fill="#0F172A" opacity="0.35"/>
+      <rect x="80" y="104" width="160" height="36" fill="#FFFFFF" opacity="0.9"/>
+      <rect x="108" y="116" width="104" height="10" rx="5" fill="#0369A1" opacity="0.28"/>
+    </svg></div>
+            <div style="height:64px;border:1px solid var(--border);border-radius:4px;">
+    <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+      <rect width="320" height="220" fill="#F8FAFC"/>
+      <ellipse cx="160" cy="188" rx="42" ry="8" fill="#000" opacity="0.1"/>
+      <rect x="157" y="66" width="6" height="120" fill="#0F172A" opacity="0.75"/>
+      <path d="M68,94 Q160,26 252,94 Z" fill="#EA580C"/>
+      <path d="M114,94 Q160,36 206,94 Z" fill="#FFFFFF" opacity="0.9"/>
+      <rect x="134" y="182" width="52" height="8" rx="4" fill="#0F172A" opacity="0.8"/>
+    </svg></div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="mono" style="font-size:11px;background:#F1F5F9;padding:3px 8px;border-radius:4px;">SKU: SS-GZ-1010</span>
+            <span style="font-size:11px;font-weight:700;color:#16A34A;">● IN STOCK SURAT</span>
+          </div>
+          <h1 style="margin:8px 0 12px;font-size:24px;">10x10 ft Promotional Gazebo Tent</h1>
+          <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:6px;padding:12px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+            <div><span class="mono" style="font-size:24px;font-weight:700;color:#EA580C;">Rs 7,500</span> <span style="font-size:12px;color:var(--muted);">Incl. GST (18%)</span></div>
+            <div style="display:flex;gap:8px;"><button class="btn-orange">Get Quote</button><button class="btn-blue" style="background:#16A34A;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</button></div>
+          </div>
+
+          <h3 style="margin:0 0 8px;font-size:12.5px;text-transform:uppercase;">Variant &amp; Price Matrix</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:12px;border:1px solid var(--border);margin-bottom:16px;">
+            <tr style="background:#F8FAFC;border-bottom:1px solid var(--border);text-align:left;"><th style="padding:7px 10px;">Size</th><th style="padding:7px 10px;">Colour Options</th><th style="padding:7px 10px;">SKU</th><th style="padding:7px 10px;text-align:right;">Rate (Incl. GST)</th></tr>
+            <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:7px 10px;">6x6 ft</td><td style="padding:7px 10px;">Orange / Blue / White</td><td class="mono" style="padding:7px 10px;">SS-GZ-0606</td><td class="mono" style="padding:7px 10px;text-align:right;">Rs 5,200</td></tr>
+            <tr style="border-bottom:1px solid #E2E8F0;background:#FFF7ED;"><td style="padding:7px 10px;font-weight:700;">10x10 ft</td><td style="padding:7px 10px;">Orange / Blue / White</td><td class="mono" style="padding:7px 10px;">SS-GZ-1010</td><td class="mono" style="padding:7px 10px;text-align:right;font-weight:700;color:#EA580C;">Rs 7,500</td></tr>
+            <tr><td style="padding:7px 10px;">12x12 ft</td><td style="padding:7px 10px;">Custom Print</td><td class="mono" style="padding:7px 10px;">SS-GZ-1212</td><td style="padding:7px 10px;text-align:right;font-weight:600;">Price on request</td></tr>
+          </table>
+
+          <div style="display:flex;gap:16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-size:12.5px;font-weight:700;">
+            <span style="padding-bottom:8px;border-bottom:2px solid var(--orange);color:#EA580C;">Specifications</span>
+            <span style="padding-bottom:8px;color:var(--muted);">Description</span>
+            <span style="padding-bottom:8px;color:var(--muted);">Enquiry</span>
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px;">
+            <tr style="border-bottom:1px solid #F1F5F9;"><td style="padding:6px 0;color:var(--muted);width:42%;">Frame Material</td><td style="padding:6px 0;font-weight:600;">Powder-coated 30mm Hex Steel</td></tr><tr style="border-bottom:1px solid #F1F5F9;"><td style="padding:6px 0;color:var(--muted);width:42%;">Canopy Fabric</td><td style="padding:6px 0;font-weight:600;">600D Waterproof UV-Protected Polyester</td></tr><tr style="border-bottom:1px solid #F1F5F9;"><td style="padding:6px 0;color:var(--muted);width:42%;">Printing Process</td><td style="padding:6px 0;font-weight:600;">High-Definition Dye Sublimation</td></tr><tr style="border-bottom:1px solid #F1F5F9;"><td style="padding:6px 0;color:var(--muted);width:42%;">Setup Time</td><td style="padding:6px 0;font-weight:600;">Under 3 minutes (Tool-free pop-up)</td></tr><tr style="border-bottom:1px solid #F1F5F9;"><td style="padding:6px 0;color:var(--muted);width:42%;">Total Weight</td><td style="padding:6px 0;font-weight:600;">21.5 kg (with heavy carry bag)</td></tr><tr style="border-bottom:1px solid #F1F5F9;"><td style="padding:6px 0;color:var(--muted);width:42%;">HSN / GST</td><td style="padding:6px 0;font-weight:600;">6306 · 18% GST Inclusive</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <h2 style="margin:32px 0 12px;font-size:18px;">Related SKUs</h2>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+  <div class="card" style="padding:14px;display:flex;flex-direction:column;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span class="mono" style="font-size:10.5px;color:var(--muted);background:#F1F5F9;padding:2px 6px;border-radius:3px;">SS-CN-0606</span>
+      <span style="font-size:10.5px;font-weight:600;color:var(--blue);">Gazebo Tents & Canopies</span>
+    </div>
+    <div style="height:140px;border:1px solid #E2E8F0;border-radius:4px;overflow:hidden;margin-bottom:10px;">
+      
+    <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+      <rect width="320" height="220" fill="#F8FAFC"/>
+      <ellipse cx="160" cy="186" rx="82" ry="10" fill="#000" opacity="0.08"/>
+      <polygon points="160,44 76,92 244,92" fill="#0F172A" opacity="0.85"/>
+      <polygon points="160,44 124,92 196,92" fill="#EA580C"/>
+      <rect x="86" y="92" width="5" height="90" fill="#0F172A" opacity="0.7"/>
+      <rect x="229" y="92" width="5" height="90" fill="#0F172A" opacity="0.7"/>
+      <rect x="91" y="138" width="138" height="44" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+      <rect x="115" y="154" width="90" height="8" rx="4" fill="#EA580C"/>
+    </svg>
+    </div>
+    <h3 style="margin:0 0 4px;font-size:14px;font-weight:700;">Printed Canopy Tent (6x6 ft)</h3>
+    <p style="margin:0 0 12px;font-size:11.5px;color:var(--muted);">Custom full-sublimation · Carry bag incl.</p>
+    <div style="margin-top:auto;border-top:1px solid #F1F5F9;padding-top:10px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div class="mono" style="font-size:15px;font-weight:700;">Rs 5,200</div><div style="font-size:10px;color:var(--muted);">Incl. GST</div>
+      </div>
+      <button class="btn-orange" style="height:30px;padding:0 12px;font-size:11.5px;">Select</button>
+    </div>
+  </div>
+  <div class="card" style="padding:14px;display:flex;flex-direction:column;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span class="mono" style="font-size:10.5px;color:var(--muted);background:#F1F5F9;padding:2px 6px;border-radius:3px;">SS-UM-72</span>
+      <span style="font-size:10.5px;font-weight:600;color:var(--blue);">Outdoor Umbrellas</span>
+    </div>
+    <div style="height:140px;border:1px solid #E2E8F0;border-radius:4px;overflow:hidden;margin-bottom:10px;">
+      
+    <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+      <rect width="320" height="220" fill="#F8FAFC"/>
+      <ellipse cx="160" cy="188" rx="42" ry="8" fill="#000" opacity="0.1"/>
+      <rect x="157" y="66" width="6" height="120" fill="#0F172A" opacity="0.75"/>
+      <path d="M68,94 Q160,26 252,94 Z" fill="#EA580C"/>
+      <path d="M114,94 Q160,36 206,94 Z" fill="#FFFFFF" opacity="0.9"/>
+      <rect x="134" y="182" width="52" height="8" rx="4" fill="#0F172A" opacity="0.8"/>
+    </svg>
+    </div>
+    <h3 style="margin:0 0 4px;font-size:14px;font-weight:700;">Outdoor Advertising Umbrella</h3>
+    <p style="margin:0 0 12px;font-size:11.5px;color:var(--muted);">72-inch span · Waterproof branded canopy</p>
+    <div style="margin-top:auto;border-top:1px solid #F1F5F9;padding-top:10px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div class="mono" style="font-size:15px;font-weight:700;">Rs 2,850</div><div style="font-size:10px;color:var(--muted);">Incl. GST</div>
+      </div>
+      <button class="btn-orange" style="height:30px;padding:0 12px;font-size:11.5px;">Select</button>
+    </div>
+  </div>
+  <div class="card" style="padding:14px;display:flex;flex-direction:column;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span class="mono" style="font-size:10.5px;color:var(--muted);background:#F1F5F9;padding:2px 6px;border-radius:3px;">SS-RS-0306</span>
+      <span style="font-size:10.5px;font-weight:600;color:var(--blue);">Roll-Up Standees</span>
+    </div>
+    <div style="height:140px;border:1px solid #E2E8F0;border-radius:4px;overflow:hidden;margin-bottom:10px;">
+      
+    <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+      <rect width="320" height="220" fill="#F8FAFC"/>
+      <ellipse cx="160" cy="192" rx="48" ry="8" fill="#000" opacity="0.1"/>
+      <rect x="122" y="180" width="76" height="12" rx="4" fill="#0F172A" opacity="0.85"/>
+      <rect x="126" y="32" width="68" height="148" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-opacity="0.2" stroke-width="2"/>
+      <rect x="126" y="32" width="68" height="46" fill="#EA580C"/>
+      <rect x="136" y="90" width="48" height="7" rx="3" fill="#0F172A" opacity="0.7"/>
+      <rect x="136" y="104" width="36" height="5" rx="2" fill="#0F172A" opacity="0.3"/>
+      <rect x="136" y="116" width="44" height="5" rx="2" fill="#0F172A" opacity="0.3"/>
+      <rect x="136" y="148" width="48" height="16" rx="4" fill="#EA580C" opacity="0.2"/>
+    </svg>
+    </div>
+    <h3 style="margin:0 0 4px;font-size:14px;font-weight:700;">Aluminium Roll-Up Standee (3x6 ft)</h3>
+    <p style="margin:0 0 12px;font-size:11.5px;color:var(--muted);">Heavy base · Star flex / PP matte print</p>
+    <div style="margin-top:auto;border-top:1px solid #F1F5F9;padding-top:10px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div class="mono" style="font-size:15px;font-weight:700;">Rs 1,650</div><div style="font-size:10px;color:var(--muted);">Incl. GST</div>
+      </div>
+      <button class="btn-orange" style="height:30px;padding:0 12px;font-size:11.5px;">Select</button>
+    </div>
+  </div>
+  <div class="card" style="padding:14px;display:flex;flex-direction:column;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span class="mono" style="font-size:10.5px;color:var(--muted);background:#F1F5F9;padding:2px 6px;border-radius:3px;">SS-LED-A2</span>
+      <span style="font-size:10.5px;font-weight:600;color:var(--blue);">LED Frames & Lights</span>
+    </div>
+    <div style="height:140px;border:1px solid #E2E8F0;border-radius:4px;overflow:hidden;margin-bottom:10px;">
+      
+    <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+      <rect width="320" height="220" fill="#F8FAFC"/>
+      <rect x="74" y="36" width="172" height="144" rx="8" fill="#0F172A" opacity="0.9"/>
+      <rect x="84" y="46" width="152" height="124" rx="4" fill="#FFFFFF"/>
+      <rect x="88" y="50" width="144" height="116" rx="2" fill="#EA580C" opacity="0.14"/>
+      <circle cx="160" cy="100" r="24" fill="#EA580C" opacity="0.85"/>
+      <rect x="116" y="136" width="88" height="10" rx="5" fill="#0F172A" opacity="0.75"/>
+    </svg>
+    </div>
+    <h3 style="margin:0 0 4px;font-size:14px;font-weight:700;">Slim LED Clip-On Frame (A2)</h3>
+    <p style="margin:0 0 12px;font-size:11.5px;color:var(--muted);">18mm ultra-slim · Backlit acrylic panel</p>
+    <div style="margin-top:auto;border-top:1px solid #F1F5F9;padding-top:10px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div class="mono" style="font-size:15px;font-weight:700;">Rs 3,400</div><div style="font-size:10px;color:var(--muted);">Incl. GST</div>
+      </div>
+      <button class="btn-orange" style="height:30px;padding:0 12px;font-size:11.5px;">Select</button>
+    </div>
+  </div></div>
+    </div>
+    
+  <footer class="footer">
+    <div class="container" style="padding:40px 28px;display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:32px;font-size:12.5px;">
+      <div>
+        <span class="wordmark">ShyamalSign</span>
+        <p style="margin-top:8px;">Shyamal Enterprise — Wholesale B2B Display &amp; Advertising Supply.</p>
+        <p class="mono" style="font-size:11.5px;">GSTIN: 24AABCS1429B1Z8</p>
+      </div>
+      <div>
+        <div style="color:#fff;font-weight:700;margin-bottom:8px;">Catalog Links</div>
+        <div style="display:flex;flex-direction:column;gap:5px;"><span>Home</span><span>Products</span><span>Categories</span><span>About &amp; Contact</span></div>
+      </div>
+      <div>
+        <div style="color:#fff;font-weight:700;margin-bottom:8px;">Surat Dispatch Office</div>
+        <div>204, Shyamal Trade Centre, Ring Road, Surat, Gujarat 395002</div>
+        <div>+91 98250 11223 · sales@shyamalsign.in</div>
+        <div>Mon–Sat, 9:30 AM – 7:00 PM</div>
+      </div>
+    </div>
+  </footer>
+  <div class="wa-float"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>WhatsApp Sales</span></div>
+  
+</body>
+</html>
