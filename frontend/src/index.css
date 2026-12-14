@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    color: #0F172A;
+    background-color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .public-theme h1,
+  .public-theme h2,
+  .public-theme h3,
+  .public-theme h4 {
+    font-family: "Poppins", "Inter", sans-serif;
+  }
+
+  .admin-theme {
+    --admin-bg: #F8FAFC;
+    --admin-surface: #FFFFFF;
+    --admin-border: #E2E8F0;
+    --admin-text: #0F172A;
+    --admin-muted: #64748B;
+    --admin-primary: #2563EB;
+    --admin-success: #16A34A;
+    --admin-warning: #D97706;
+    --admin-danger: #DC2626;
+    background-color: var(--admin-bg);
+    color: var(--admin-text);
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  .admin-theme h1,
+  .admin-theme h2,
+  .admin-theme h3,
+  .admin-theme h4 {
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
