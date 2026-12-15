@@ -21,6 +21,7 @@ lerna-debug.log*
 coverage/
 .vite/
 .turbo/
+.vercel
 playwright-report/
 test-results/
 
@@ -35,3 +36,5 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+.vercel

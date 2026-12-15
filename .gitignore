@@ -26,6 +26,7 @@ price sheets/backup-*.csv
 coverage/
 .vite/
 .turbo/
+.vercel/
 playwright-report/
 test-results/
 
