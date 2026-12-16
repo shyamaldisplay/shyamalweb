@@ -2,9 +2,15 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { CheckCircle2, Loader2 } from 'lucide-react';
+import { CheckCircle2, Loader2, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
+import { usePublicSettings } from '../../hooks/usePublicData';
 import { apiPost, extractApiError } from '../../lib/api';
+import {
+  DEFAULT_WHATSAPP_NUMBER,
+  buildFormInquiryWhatsAppMessage,
+  buildWhatsAppUrl,
+} from '../../lib/whatsapp';
 import { FormField } from '../ui/FormField';
 import type { Inquiry } from '../../types';
 
@@ -37,7 +43,9 @@ interface InquiryFormProps {
 }
 
 export function InquiryForm({ productId, productLabel, onSuccess }: InquiryFormProps) {
+  const { data: settings } = usePublicSettings();
   const [submitted, setSubmitted] = useState(false);
+  const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
 
   const {
@@ -59,16 +67,31 @@ export function InquiryForm({ productId, productLabel, onSuccess }: InquiryFormP
   const onSubmit = async (values: InquiryFormValues) => {
     setServerError(null);
     try {
+      const cleanPhone = values.phone.replace(/[\s-]/g, '');
       await apiPost<Inquiry>('/public/inquiries', {
         name: values.name,
-        phone: values.phone.replace(/[\s-]/g, ''),
+        phone: cleanPhone,
         email: values.email || undefined,
         message: values.message || undefined,
         productId: productId || undefined,
         website: values.website || '',
       });
+
+      const targetWhatsApp = settings?.whatsapp || DEFAULT_WHATSAPP_NUMBER;
+      const waMsg = buildFormInquiryWhatsAppMessage({
+        name: values.name,
+        phone: cleanPhone,
+        email: values.email,
+        productLabel,
+        message: values.message,
+      });
+      const waUrl = buildWhatsAppUrl(targetWhatsApp, waMsg);
+      setSubmittedWhatsAppUrl(waUrl);
       setSubmitted(true);
-      toast.success('Inquiry submitted! We will contact you shortly.');
+      toast.success('Inquiry submitted! Opening WhatsApp...');
+      if (typeof window !== 'undefined') {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
       reset();
       onSuccess?.();
     } catch (err) {
@@ -89,10 +112,26 @@ export function InquiryForm({ productId, productLabel, onSuccess }: InquiryFormP
         <p className="mt-1 text-sm text-[#475569]">
           Our team at Shyamal Enterprise will reach out to you shortly.
         </p>
+        {submittedWhatsAppUrl && (
+          <div className="mt-4">
+            <a
+              href={submittedWhatsAppUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#16A34A] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#15803D]"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Send on WhatsApp
+            </a>
+          </div>
+        )}
         <button
           type="button"
-          onClick={() => setSubmitted(false)}
-          className="mt-4 text-xs font-semibold text-[#1D4ED8] hover:underline"
+          onClick={() => {
+            setSubmitted(false);
+            setSubmittedWhatsAppUrl(null);
+          }}
+          className="mt-4 block w-full text-xs font-semibold text-[#1D4ED8] hover:underline"
         >
           Send another inquiry
         </button>
@@ -170,8 +209,11 @@ export function InquiryForm({ productId, productLabel, onSuccess }: InquiryFormP
         className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[8px] bg-[#EA580C] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C] focus:outline-none focus:ring-2 focus:ring-[#EA580C]/40 disabled:opacity-60"
       >
         {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
-        {isSubmitting ? 'Submitting...' : 'Submit Inquiry'}
+        {isSubmitting ? 'Submitting...' : 'Submit & Send on WhatsApp'}
       </button>
+      <p className="text-center text-[11px] text-[#64748B]">
+        Saves your inquiry and opens WhatsApp with your details pre-filled.
+      </p>
     </form>
   );
 }

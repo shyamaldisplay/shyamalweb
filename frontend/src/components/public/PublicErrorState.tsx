@@ -1,6 +1,10 @@
 import { AlertCircle, MessageCircle, Phone, RefreshCw } from 'lucide-react';
 import { readLastKnownSettings } from '../../lib/queryPersist';
-import { buildWhatsAppUrl } from '../../lib/whatsapp';
+import {
+  DEFAULT_WHATSAPP_NUMBER,
+  buildGeneralWhatsAppMessage,
+  buildWhatsAppUrl,
+} from '../../lib/whatsapp';
 import type { PublicSettings } from '../../types';
 
 interface PublicErrorStateProps {
@@ -49,17 +53,18 @@ export function PublicErrorState({
           </a>
         )}
 
-        {contact?.whatsapp && (
-          <a
-            href={buildWhatsAppUrl(contact.whatsapp, 'Hello! I would like product details and pricing.')}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#16A34A] px-4 text-sm font-semibold text-white hover:bg-[#15803D]"
-          >
-            <MessageCircle className="h-4 w-4" />
-            WhatsApp
-          </a>
-        )}
+        <a
+          href={buildWhatsAppUrl(
+            contact?.whatsapp || DEFAULT_WHATSAPP_NUMBER,
+            buildGeneralWhatsAppMessage()
+          )}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#16A34A] px-4 text-sm font-semibold text-white hover:bg-[#15803D]"
+        >
+          <MessageCircle className="h-4 w-4" />
+          WhatsApp
+        </a>
       </div>
     </div>
   );

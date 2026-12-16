@@ -1,7 +1,11 @@
 import { Helmet } from 'react-helmet-async';
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { usePublicSettings } from '../../hooks/usePublicData';
-import { buildWhatsAppUrl } from '../../lib/whatsapp';
+import {
+  DEFAULT_WHATSAPP_NUMBER,
+  buildGeneralWhatsAppMessage,
+  buildWhatsAppUrl,
+} from '../../lib/whatsapp';
 import { InquiryForm } from '../../components/public/InquiryForm';
 
 export function ContactPage() {
@@ -60,19 +64,20 @@ export function ContactPage() {
                 </div>
               )}
 
-              {settings?.whatsapp && (
-                <div className="flex items-center gap-3 text-sm text-slate-600">
-                  <MessageCircle className="h-5 w-5 shrink-0 text-[#16A34A]" />
-                  <a
-                    href={buildWhatsAppUrl(settings.whatsapp, 'Hello! I have a product inquiry.')}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-medium text-[#16A34A] hover:underline"
-                  >
-                    WhatsApp: {settings.whatsapp}
-                  </a>
-                </div>
-              )}
+              <div className="flex items-center gap-3 text-sm text-slate-600">
+                <MessageCircle className="h-5 w-5 shrink-0 text-[#16A34A]" />
+                <a
+                  href={buildWhatsAppUrl(
+                    settings?.whatsapp || DEFAULT_WHATSAPP_NUMBER,
+                    buildGeneralWhatsAppMessage()
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-[#16A34A] hover:underline"
+                >
+                  WhatsApp: {settings?.whatsapp || DEFAULT_WHATSAPP_NUMBER}
+                </a>
+              </div>
 
               {settings?.email && (
                 <div className="flex items-center gap-3 text-sm text-slate-600">

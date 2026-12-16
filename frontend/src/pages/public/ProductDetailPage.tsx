@@ -12,7 +12,11 @@ import {
 } from '../../hooks/usePublicData';
 import { apiGet, extractApiError } from '../../lib/api';
 import { cld } from '../../lib/cloudinary';
-import { buildWhatsAppUrl } from '../../lib/whatsapp';
+import {
+  DEFAULT_WHATSAPP_NUMBER,
+  buildProductWhatsAppMessage,
+  buildWhatsAppUrl,
+} from '../../lib/whatsapp';
 import { formatINR } from '../../lib/money';
 import { queryKeys } from '../../lib/queryKeys';
 import {
@@ -130,8 +134,21 @@ export function ProductDetailPage() {
 
   useEffect(() => {
     if (!product) return;
-    const label = formatQuoteLabel(product.name, selectedVariant);
-    setWhatsAppMessage(`Hello! I would like a quote for: ${label}`);
+    const priceText =
+      selectedVariant?.price !== null && selectedVariant?.price !== undefined
+        ? `${formatINR(selectedVariant.price)} (Incl. GST)`
+        : 'Price on request';
+    const url = typeof window !== 'undefined' ? window.location.href : null;
+    setWhatsAppMessage(
+      buildProductWhatsAppMessage({
+        productName: product.name,
+        size: selectedVariant?.size,
+        colour: selectedVariant?.colour,
+        label: selectedVariant?.label,
+        priceText,
+        productUrl: url,
+      })
+    );
     return () => setWhatsAppMessage(null);
   }, [product, selectedVariant, setWhatsAppMessage]);
 
@@ -183,6 +200,19 @@ export function ProductDetailPage() {
   const activeImage = images[selectedImageIdx]?.url;
   const specsEntries = product.specs ? Object.entries(product.specs) : [];
   const quoteLabel = formatQuoteLabel(product.name, selectedVariant);
+  const waPriceText =
+    selectedVariant?.price !== null && selectedVariant?.price !== undefined
+      ? `${formatINR(selectedVariant.price)} (Incl. GST)`
+      : 'Price on request';
+  const productWhatsAppMessage = buildProductWhatsAppMessage({
+    productName: product.name,
+    size: selectedVariant?.size,
+    colour: selectedVariant?.colour,
+    label: selectedVariant?.label,
+    priceText: waPriceText,
+    productUrl: typeof window !== 'undefined' ? window.location.href : null,
+  });
+  const whatsappPhone = settings?.whatsapp || DEFAULT_WHATSAPP_NUMBER;
 
   const seoBits = [product.description || `${product.name} from Shyamal Enterprise`];
   if (sizes.length > 0) seoBits.push(`Sizes: ${sizes.join(', ')}.`);
@@ -515,20 +545,15 @@ export function ProductDetailPage() {
                 Get Quote
               </button>
 
-              {settings?.whatsapp && (
-                <a
-                  href={buildWhatsAppUrl(
-                    settings.whatsapp,
-                    `Hello! I would like a quote for: ${quoteLabel}`
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#16A34A] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#15803D]"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  WhatsApp Enquiry
-                </a>
-              )}
+              <a
+                href={buildWhatsAppUrl(whatsappPhone, productWhatsAppMessage)}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#16A34A] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#15803D]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp Enquiry
+              </a>
             </div>
 
             {/* Bordered Spec Table */}

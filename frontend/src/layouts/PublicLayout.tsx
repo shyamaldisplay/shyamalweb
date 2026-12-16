@@ -15,7 +15,11 @@ import {
 import { usePublicCategories, usePublicSettings } from '../hooks/usePublicData';
 import { apiGet } from '../lib/api';
 import { cld } from '../lib/cloudinary';
-import { buildWhatsAppUrl } from '../lib/whatsapp';
+import {
+  DEFAULT_WHATSAPP_NUMBER,
+  buildGeneralWhatsAppMessage,
+  buildWhatsAppUrl,
+} from '../lib/whatsapp';
 import { queryKeys } from '../lib/queryKeys';
 import { Logo } from '../components/ui/Logo';
 import type { Category, Product } from '../types';
@@ -546,21 +550,19 @@ export function PublicLayout() {
       </footer>
 
       {/* Floating WhatsApp Pill */}
-      {settings?.whatsapp && (
-        <a
-          href={buildWhatsAppUrl(
-            settings.whatsapp,
-            waCustomMessage || 'Hello! I would like to inquire about advertising & display products.'
-          )}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat on WhatsApp"
-          className="fixed bottom-5 right-5 z-40 inline-flex h-12 items-center gap-2 rounded-full bg-[#16A34A] px-4 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#15803D]"
-        >
-          <MessageCircle className="h-5 w-5" />
-          <span>WhatsApp</span>
-        </a>
-      )}
+      <a
+        href={buildWhatsAppUrl(
+          settings?.whatsapp || DEFAULT_WHATSAPP_NUMBER,
+          waCustomMessage || buildGeneralWhatsAppMessage()
+        )}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="fixed bottom-5 right-5 z-40 inline-flex h-12 items-center gap-2 rounded-full bg-[#16A34A] px-4 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#15803D]"
+      >
+        <MessageCircle className="h-5 w-5" />
+        <span>WhatsApp</span>
+      </a>
 
       {quoteModalState.open && (
         <Suspense fallback={null}>
