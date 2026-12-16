@@ -11,6 +11,7 @@ import {
   Package,
   Truck,
 } from 'lucide-react';
+import { WhatsAppIcon } from '../../components/ui/WhatsAppIcon';
 import {
   PUBLIC_GC_TIME_MS,
   PUBLIC_STALE_TIME_MS,
@@ -265,9 +266,10 @@ export function HomePage() {
                 <button
                   type="button"
                   onClick={() => openQuoteModal()}
-                  className="inline-flex h-10 items-center rounded-[8px] border border-[#CBD5E1] bg-white px-5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#F8FAFC]"
+                  className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#16A34A] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#15803D]"
                 >
-                  Get Quote
+                  <WhatsAppIcon className="h-4 w-4" />
+                  WhatsApp Enquiry
                 </button>
               </div>
             </div>
@@ -470,9 +472,10 @@ export function HomePage() {
             <button
               type="button"
               onClick={() => openQuoteModal()}
-              className="mt-5 inline-flex h-10 items-center rounded-[8px] bg-[#EA580C] px-5 text-sm font-semibold text-white hover:bg-[#C2410C]"
+              className="mt-5 inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#16A34A] px-5 text-sm font-semibold text-white hover:bg-[#15803D]"
             >
-              Get Quote
+              <WhatsAppIcon className="h-4 w-4" />
+              WhatsApp Enquiry
             </button>
           </div>
         </section>
@@ -553,9 +556,10 @@ export function HomePage() {
           <button
             type="button"
             onClick={() => openQuoteModal()}
-            className="inline-flex h-10 shrink-0 items-center justify-center rounded-[8px] bg-[#EA580C] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
+            className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-[8px] bg-[#16A34A] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#15803D]"
           >
-            Get Quote
+            <WhatsAppIcon className="h-4 w-4" />
+            WhatsApp Enquiry
           </button>
         </div>
       </section>

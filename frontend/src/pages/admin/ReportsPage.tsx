@@ -11,7 +11,8 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Download, MessageCircle } from 'lucide-react';
+import { Download } from 'lucide-react';
+import { WhatsAppIcon } from '../../components/ui/WhatsAppIcon';
 import { toast } from 'sonner';
 import { api, apiGet, extractApiError } from '../../lib/api';
 import { buildWhatsAppUrl, formatDate } from '../../lib/format';
@@ -527,7 +528,7 @@ export function ReportsPage() {
                         rel="noreferrer"
                         className="inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-[#16A34A] px-3 text-xs font-semibold text-white hover:bg-[#15803D]"
                       >
-                        <MessageCircle className="h-3.5 w-3.5" />
+                        <WhatsAppIcon className="h-3.5 w-3.5" />
                         Remind
                       </a>
                     )}

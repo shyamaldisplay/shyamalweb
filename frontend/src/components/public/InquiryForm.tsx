@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { CheckCircle2, Loader2, MessageCircle } from 'lucide-react';
+import { CheckCircle2, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { usePublicSettings } from '../../hooks/usePublicData';
 import { apiPost, extractApiError } from '../../lib/api';
@@ -12,6 +12,7 @@ import {
   buildWhatsAppUrl,
 } from '../../lib/whatsapp';
 import { FormField } from '../ui/FormField';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 import type { Inquiry } from '../../types';
 
 const indianPhoneRegex = /^(?:\+?91[\s-]?)?[6-9]\d{9}$/;
@@ -120,7 +121,7 @@ export function InquiryForm({ productId, productLabel, onSuccess }: InquiryFormP
               rel="noreferrer"
               className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#16A34A] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#15803D]"
             >
-              <MessageCircle className="h-4 w-4" />
+              <WhatsAppIcon className="h-4 w-4" />
               Send on WhatsApp
             </a>
           </div>
@@ -206,10 +207,10 @@ export function InquiryForm({ productId, productLabel, onSuccess }: InquiryFormP
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[8px] bg-[#EA580C] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C] focus:outline-none focus:ring-2 focus:ring-[#EA580C]/40 disabled:opacity-60"
+        className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[8px] bg-[#16A34A] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#15803D] focus:outline-none focus:ring-2 focus:ring-[#16A34A]/40 disabled:opacity-60"
       >
-        {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
-        {isSubmitting ? 'Submitting...' : 'Submit & Send on WhatsApp'}
+        {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <WhatsAppIcon className="h-4 w-4" />}
+        {isSubmitting ? 'Submitting...' : 'Continue to WhatsApp'}
       </button>
       <p className="text-center text-[11px] text-[#64748B]">
         Saves your inquiry and opens WhatsApp with your details pre-filled.

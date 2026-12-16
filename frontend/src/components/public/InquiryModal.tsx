@@ -13,8 +13,12 @@ export function InquiryModal({ open, onClose, productId, productLabel }: Inquiry
     <Modal
       open={open}
       onClose={onClose}
-      title="Request a Quote"
-      subtitle={productLabel ? `Product: ${productLabel}` : 'Tell us what you need and our team will get back to you.'}
+      title="WhatsApp Enquiry"
+      subtitle={
+        productLabel
+          ? `Product: ${productLabel}`
+          : 'Fill in your details — your inquiry is saved and sent directly to our WhatsApp.'
+      }
       maxWidthClass="max-w-md"
     >
       <InquiryForm productId={productId} productLabel={productLabel} />

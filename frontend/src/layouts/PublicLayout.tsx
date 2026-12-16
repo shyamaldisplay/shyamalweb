@@ -7,11 +7,11 @@ import {
   Mail,
   MapPin,
   Menu,
-  MessageCircle,
   Phone,
   Search,
   X,
 } from 'lucide-react';
+import { WhatsAppIcon } from '../components/ui/WhatsAppIcon';
 import { usePublicCategories, usePublicSettings } from '../hooks/usePublicData';
 import { apiGet } from '../lib/api';
 import { cld } from '../lib/cloudinary';
@@ -266,7 +266,7 @@ export function PublicLayout() {
             </NavLink>
           </nav>
 
-          {/* Right Search (240px) + Get Quote CTA */}
+          {/* Right Search (240px) + WhatsApp Enquiry CTA */}
           <div className="flex items-center gap-3">
             <div ref={searchRef} className="relative hidden lg:block">
               <form onSubmit={handleSearchSubmit}>
@@ -290,9 +290,10 @@ export function PublicLayout() {
             <button
               type="button"
               onClick={() => openQuoteModal()}
-              className="inline-flex h-10 items-center justify-center rounded-[8px] bg-[#EA580C] px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#C2410C] focus:outline-none focus:ring-2 focus:ring-[#EA580C]/40"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#16A34A] px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#15803D] focus:outline-none focus:ring-2 focus:ring-[#16A34A]/40"
             >
-              Get Quote
+              <WhatsAppIcon className="h-4 w-4" />
+              WhatsApp Enquiry
             </button>
           </div>
         </div>
@@ -399,9 +400,10 @@ export function PublicLayout() {
                 setMobileMenuOpen(false);
                 openQuoteModal();
               }}
-              className="mt-4 h-10 w-full rounded-[8px] bg-[#EA580C] text-sm font-semibold text-white"
+              className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-[8px] bg-[#16A34A] text-sm font-semibold text-white hover:bg-[#15803D]"
             >
-              Get Quote
+              <WhatsAppIcon className="h-4 w-4" />
+              WhatsApp Enquiry
             </button>
           </div>
         </div>
@@ -560,7 +562,7 @@ export function PublicLayout() {
         aria-label="Chat on WhatsApp"
         className="fixed bottom-5 right-5 z-40 inline-flex h-12 items-center gap-2 rounded-full bg-[#16A34A] px-4 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#15803D]"
       >
-        <MessageCircle className="h-5 w-5" />
+        <WhatsAppIcon className="h-5 w-5" />
         <span>WhatsApp</span>
       </a>
 

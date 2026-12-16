@@ -1,5 +1,6 @@
 import { useOutletContext } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { WhatsAppIcon } from '../../components/ui/WhatsAppIcon';
 import { Building2, MapPin, Phone } from 'lucide-react';
 import { usePublicSettings } from '../../hooks/usePublicData';
 import type { PublicOutletContext } from '../../layouts/PublicLayout';
@@ -85,9 +86,10 @@ export function AboutPage() {
             <button
               type="button"
               onClick={() => openQuoteModal()}
-              className="inline-flex h-10 items-center rounded-[8px] bg-[#EA580C] px-5 text-sm font-semibold text-white hover:bg-[#C2410C]"
+              className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#16A34A] px-5 text-sm font-semibold text-white hover:bg-[#15803D]"
             >
-              Get in Touch
+              <WhatsAppIcon className="h-4 w-4" />
+              WhatsApp Enquiry
             </button>
           </div>
         </div>

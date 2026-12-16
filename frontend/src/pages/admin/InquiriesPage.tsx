@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useOutletContext, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { MessageCircle, Phone, Trash2, UserPlus } from 'lucide-react';
+import { Phone, Trash2, UserPlus } from 'lucide-react';
+import { WhatsAppIcon } from '../../components/ui/WhatsAppIcon';
 import { toast } from 'sonner';
 import { apiDelete, apiGet, apiGetEnvelope, apiPatch, apiPost, extractApiError } from '../../lib/api';
 import { buildWhatsAppUrl, formatDateTime } from '../../lib/format';
@@ -166,7 +167,7 @@ export function InquiriesPage() {
             aria-label={`WhatsApp ${row.name}`}
             className="rounded p-1.5 text-[#16A34A] hover:bg-green-50"
           >
-            <MessageCircle className="h-4 w-4" />
+            <WhatsAppIcon className="h-4 w-4" />
           </a>
           <button
             type="button"
@@ -298,7 +299,7 @@ export function InquiriesPage() {
                 rel="noreferrer"
                 className="inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-[#16A34A] px-3 text-xs font-semibold text-white hover:bg-[#15803D]"
               >
-                <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+                <WhatsAppIcon className="h-3.5 w-3.5" /> WhatsApp
               </a>
               <button
                 type="button"

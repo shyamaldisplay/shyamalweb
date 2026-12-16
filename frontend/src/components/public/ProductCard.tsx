@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { Package } from 'lucide-react';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 import { apiGet } from '../../lib/api';
 import { cld } from '../../lib/cloudinary';
 import { formatINR } from '../../lib/money';
@@ -162,9 +163,10 @@ export function ProductCard({ product, onQuote }: ProductCardProps) {
               <button
                 type="button"
                 onClick={() => onQuote(product)}
-                className="inline-flex h-10 items-center justify-center rounded-[8px] bg-[#EA580C] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#C2410C]"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[8px] bg-[#16A34A] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#15803D]"
               >
-                Get Quote
+                <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
+                <span>WhatsApp</span>
               </button>
             )}
           </div>

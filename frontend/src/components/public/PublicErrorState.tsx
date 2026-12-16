@@ -1,4 +1,5 @@
-import { AlertCircle, MessageCircle, Phone, RefreshCw } from 'lucide-react';
+import { AlertCircle, Phone, RefreshCw } from 'lucide-react';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 import { readLastKnownSettings } from '../../lib/queryPersist';
 import {
   DEFAULT_WHATSAPP_NUMBER,
@@ -62,7 +63,7 @@ export function PublicErrorState({
           rel="noreferrer"
           className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#16A34A] px-4 text-sm font-semibold text-white hover:bg-[#15803D]"
         >
-          <MessageCircle className="h-4 w-4" />
+          <WhatsAppIcon className="h-4 w-4" />
           WhatsApp
         </a>
       </div>

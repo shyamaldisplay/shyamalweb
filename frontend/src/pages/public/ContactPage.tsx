@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { WhatsAppIcon } from '../../components/ui/WhatsAppIcon';
 import { usePublicSettings } from '../../hooks/usePublicData';
 import {
   DEFAULT_WHATSAPP_NUMBER,
@@ -65,7 +66,7 @@ export function ContactPage() {
               )}
 
               <div className="flex items-center gap-3 text-sm text-slate-600">
-                <MessageCircle className="h-5 w-5 shrink-0 text-[#16A34A]" />
+                <WhatsAppIcon className="h-5 w-5 shrink-0 text-[#16A34A]" />
                 <a
                   href={buildWhatsAppUrl(
                     settings?.whatsapp || DEFAULT_WHATSAPP_NUMBER,
